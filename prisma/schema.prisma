@@ -185,6 +185,20 @@ model LawyerProfile {
   districtId       String?
   district         District?    @relation(fields: [districtId], references: [id])
   telegramLinkCode String?      @unique
+  /// Butun Oʻzbekiston boʻylab (onlayn ham) xizmat: har qanday viloyat qidiruvida va murojaatlarida chiqadi
+  servesAllRegions Boolean      @default(false)
+  /// Rus tilidagi ism va bio (kirill — lotinchadan transliteratsiya)
+  fullNameRu       String?
+  bioRu            String?
+  /// Qidiruv uchun barcha yozilishlar (lotin, kirill, rus; apostrofsiz, kichik harf)
+  searchText       String?
+  /// Advokat ochiq qilishga rozi boʻlgan kontaktlar (profil sahifasida va schema.org'da)
+  publicPhone      String?
+  publicEmail      String?
+  website          String?
+  telegramUsername String?
+  officeAddress    String?
+  sameAs           String[]     @default([])
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
 
@@ -199,6 +213,7 @@ model LawyerProfile {
 
   @@index([status, regionId])
   @@index([rating])
+  @@index([servesAllRegions])
 }
 
 model LawyerSpecialization {

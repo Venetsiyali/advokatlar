@@ -53,7 +53,8 @@
     "notFoundText": "Siz qidirgan sahifa mavjud emas yoki koʻchirilgan.",
     "backHome": "Bosh sahifaga qaytish",
     "ctaRequest": "Bepul murojaat qoldirish",
-    "loading": "Yuklanmoqda…"
+    "loading": "Yuklanmoqda…",
+    "nationwide": "Butun Oʻzbekiston"
   },
   "lang": {
     "uz": "Oʻzbek",
@@ -178,7 +179,9 @@
     "otherRegions": "Boshqa hududlar",
     "ctaTitle": "Qaysi advokatni tanlashni bilmayapsizmi?",
     "ctaText": "Murojaat qoldiring — tizim mos advokatlarni oʻzi topadi.",
-    "showFilters": "Filtrlarni koʻrsatish"
+    "showFilters": "Filtrlarni koʻrsatish",
+    "fallbackTitle": "Bu soʻrov boʻyicha advokat topilmadi",
+    "fallbackText": "Butun Oʻzbekiston boʻylab (onlayn ham) maslahat beradigan advokatlar:"
   },
   "profile": {
     "about": "Advokat haqida",
@@ -198,7 +201,17 @@
     "contactCta": "Shu advokatga murojaat qilish",
     "contactNote": "Telefon raqami ochiq koʻrsatilmaydi. Murojaat qoldiring — advokat siz bilan oʻzi bogʻlanadi.",
     "responseTime": "Oʻrtacha javob vaqti: ~{mins} daqiqa",
-    "notVerifiedBanner": "Bu profil hali moderatsiyadan oʻtmagan."
+    "notVerifiedBanner": "Bu profil hali moderatsiyadan oʻtmagan.",
+    "contactsTitle": "Bevosita bogʻlanish",
+    "call": "Qoʻngʻiroq qilish",
+    "telegram": "Telegram'da yozish",
+    "website": "Veb-sayt",
+    "email": "Elektron pochta",
+    "address": "Ofis manzili",
+    "map": "Xaritada ochish",
+    "nationwide": "Butun Oʻzbekiston boʻylab, onlayn ham",
+    "serviceArea": "Xizmat hududi",
+    "orRequest": "yoki platforma orqali murojaat qoldiring"
   },
   "pending": {
     "title": "Tez orada",
@@ -650,7 +663,9 @@
       "fee": "Maslahat narxi",
       "languages": "Tillar",
       "registered": "Roʻyxatdan oʻtgan",
-      "moderation": "Moderatsiya"
+      "moderation": "Moderatsiya",
+      "nationwideOn": "Butun Oʻzbekiston boʻylab qilish",
+      "nationwideOff": "Faqat oʻz viloyatida"
     },
     "request": {
       "assign": "Advokatga qoʻlda biriktirish",

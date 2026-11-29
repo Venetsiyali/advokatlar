@@ -1,4 +1,4 @@
-import { latinToCyrillic } from "./translit";
+import { latinToCyrillic, latinToCyrillicKeep } from "./translit";
 // DB dagi uch tilli nomlardan joriy tilga mosini tanlash
 export type Named = { nameUz: string; nameUzCyrl: string; nameRu: string };
 
@@ -41,4 +41,19 @@ export function articleText<T extends { locale: string; title: string; excerpt: 
     excerpt: a.excerpt ? (cyr ? latinToCyrillic(a.excerpt) : a.excerpt) : null,
     content: cyr ? latinToCyrillic(a.content) : a.content,
   };
+}
+
+/** Advokat ismi joriy tilda: rus — fullNameRu (boʻlmasa lotincha), kirill — transliteratsiya */
+export function lawyerName(l: { fullName: string; fullNameRu?: string | null }, locale: string) {
+  if (locale === "ru") return l.fullNameRu || l.fullName;
+  if (locale === "uz-Cyrl") return latinToCyrillic(l.fullName);
+  return l.fullName;
+}
+
+/** Advokat haqida matn: rus — bioRu, kirill — transliteratsiya (qoʻshtirnoqdagi brend nomlari oʻzgarmaydi) */
+export function lawyerBio(l: { bio?: string | null; bioRu?: string | null }, locale: string) {
+  if (locale === "ru") return l.bioRu || l.bio || null;
+  if (!l.bio) return null;
+  if (locale === "uz-Cyrl") return latinToCyrillicKeep(l.bio, l.bio.match(/“[^”]+”/g) ?? []);
+  return l.bio;
 }

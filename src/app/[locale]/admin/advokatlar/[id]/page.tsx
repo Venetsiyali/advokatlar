@@ -6,7 +6,7 @@ import { prisma } from "@/lib/db";
 import { lname } from "@/lib/localized";
 import { formatPhone } from "@/lib/phone";
 import { signedUrl } from "@/lib/storage";
-import { approveLawyerAction, blockLawyerAction, setLicenseVerifiedAction } from "@/server/admin-actions";
+import { approveLawyerAction, blockLawyerAction, setLicenseVerifiedAction, setServesAllRegionsAction } from "@/server/admin-actions";
 import { ActionButton } from "@/components/forms/action-button";
 import { Alert } from "@/components/forms/fields";
 import { KV, Pill, Section } from "@/components/admin/ui";
@@ -149,6 +149,12 @@ export default async function AdminLawyer({ params }: { params: Promise<{ locale
                   size="sm"
                 />
               )}
+              <ActionButton
+                run={setServesAllRegionsAction.bind(null, l.id, !l.servesAllRegions)}
+                label={l.servesAllRegions ? t("lawyer.nationwideOff") : t("lawyer.nationwideOn")}
+                variant="outline"
+                size="sm"
+              />
             </div>
             {l.status !== "RAD" && (
               <div className="mt-4 border-t border-navy-50 pt-4">

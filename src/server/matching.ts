@@ -36,7 +36,8 @@ async function settings() {
 export function eligibleLawyerWhere(regionId: string, specializationId: string, now = new Date()): Prisma.LawyerProfileWhereInput {
   return {
     status: "TASDIQLANGAN",
-    regionId,
+    // Butun Oʻzbekiston boʻylab xizmat koʻrsatadiganlar istalgan viloyat murojaatini oladi
+    OR: [{ regionId }, { servesAllRegions: true }],
     user: { isBlocked: false },
     specializations: { some: { specializationId } },
     subscription: { status: { in: ["SINOV", "FAOL"] }, endsAt: { gt: now } },

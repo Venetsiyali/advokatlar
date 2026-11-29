@@ -45,25 +45,57 @@ export function parseFilters(sp: Record<string, string | string[] | undefined>):
   };
 }
 
+/** Qidiruv soʻzlari: kichik harf, apostroflar (ʻ ' ’ `) olib tashlanadi — "Toʻlanboʻy" = "tolanboy" */
+export function searchWords(q?: string) {
+  return (q ?? "")
+    .toLowerCase()
+    .replace(/[ʻ'‘`ʼ’]/g, "")
+    .split(/[\s,.;]+/)
+    .filter((w) => w.length >= 2)
+    .slice(0, 6);
+}
+
+/** Butun Oʻzbekiston boʻylab xizmat koʻrsatadigan tasdiqlangan advokatlar (boʻsh qidiruv natijasi oʻrniga taklif) */
+export const getNationwideLawyers = cached(
+  "getNationwideLawyers",
+  () =>
+    prisma.lawyerProfile.findMany({
+      where: { status: "TASDIQLANGAN", user: { isBlocked: false }, servesAllRegions: true },
+      include: lawyerCardInclude,
+      orderBy: [{ rating: "desc" }, { reviewCount: "desc" }, { createdAt: "asc" }],
+      take: 6,
+    }),
+  60,
+);
+
 /** Katalog qidiruvi — 60 soniya keshlanadi (filtrlar kalitning bir qismi) */
 export const searchLawyers = cached("searchLawyers", searchLawyersUncached, 60);
 
 async function searchLawyersUncached(f: CatalogFilters) {
+  // Butun Oʻzbekiston boʻylab xizmat koʻrsatadiganlar har qanday viloyat/tuman filtrida ham chiqadi
+  const and: Prisma.LawyerProfileWhereInput[] = [];
+  if (f.region) and.push({ OR: [{ region: { slug: f.region } }, { servesAllRegions: true }] });
+  if (f.district) and.push({ OR: [{ district: { slug: f.district } }, { servesAllRegions: true }] });
+  const words = searchWords(f.q);
+  if (words.length > 0) {
+    and.push({
+      OR: [
+        { fullName: { contains: f.q, mode: "insensitive" } },
+        { fullNameRu: { contains: f.q, mode: "insensitive" } },
+        { workplace: { contains: f.q, mode: "insensitive" } },
+        // Lotin, kirill va rus yozilishlari (apostrofsiz): har bir soʻz topilishi kerak
+        { AND: words.map((w) => ({ searchText: { contains: w } })) },
+      ],
+    });
+  }
   const where: Prisma.LawyerProfileWhereInput = {
     status: "TASDIQLANGAN",
     user: { isBlocked: false },
-    ...(f.region && { region: { slug: f.region } }),
-    ...(f.district && { district: { slug: f.district } }),
     ...(f.spec && { specializations: { some: { specialization: { slug: f.spec } } } }),
     ...(f.exp && { experienceYears: { gte: f.exp } }),
     ...(f.rating && { rating: { gte: f.rating } }),
     ...(f.lang && { languages: { has: f.lang } }),
-    ...(f.q && {
-      OR: [
-        { fullName: { contains: f.q, mode: "insensitive" } },
-        { workplace: { contains: f.q, mode: "insensitive" } },
-      ],
-    }),
+    ...(and.length > 0 && { AND: and }),
   };
   const orderBy: Prisma.LawyerProfileOrderByWithRelationInput[] =
     f.sort === "experience"
@@ -157,12 +189,16 @@ export const getCatalogCounts = cached("getCatalogCounts", getCatalogCountsUncac
 
 async function getCatalogCountsUncached() {
   const visible = { status: "TASDIQLANGAN", user: { isBlocked: false } } satisfies Prisma.LawyerProfileWhereInput;
-  const [byRegion, bySpec] = await Promise.all([
-    prisma.lawyerProfile.groupBy({ by: ["regionId"], where: visible, _count: { _all: true } }),
+  const [byRegion, bySpec, nationwide, allRegions] = await Promise.all([
+    prisma.lawyerProfile.groupBy({ by: ["regionId"], where: { ...visible, servesAllRegions: false }, _count: { _all: true } }),
     prisma.lawyerSpecialization.groupBy({ by: ["specializationId"], where: { lawyer: visible }, _count: { _all: true } }),
+    prisma.lawyerProfile.count({ where: { ...visible, servesAllRegions: true } }),
+    prisma.region.findMany({ select: { id: true } }),
   ]);
+  // Butun Oʻzbekiston boʻylab ishlaydiganlar har bir viloyat sahifasida koʻrinadi
   const regions: Record<string, number> = {};
-  for (const r of byRegion) if (r.regionId) regions[r.regionId] = r._count._all;
+  if (nationwide > 0) for (const r of allRegions) regions[r.id] = nationwide;
+  for (const r of byRegion) if (r.regionId) regions[r.regionId] = (regions[r.regionId] ?? 0) + r._count._all;
   const specs: Record<string, number> = {};
   for (const s of bySpec) specs[s.specializationId] = s._count._all;
   return { regions, specs };

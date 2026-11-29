@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { LawyerCard } from "./lawyer-card";
 import { CatalogFilters } from "./catalog-filters";
 import { buttonVariants } from "@/components/ui/button";
-import { getRegions, getSpecializations, searchLawyers, type CatalogFilters as F } from "@/server/lawyers";
+import { getNationwideLawyers, getRegions, getSpecializations, searchLawyers, type CatalogFilters as F } from "@/server/lawyers";
 import { lname } from "@/lib/localized";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +28,8 @@ export async function CatalogView({
     getSpecializations(),
     searchLawyers(filters),
   ]);
+
+  const fallback = result.total === 0 ? await getNationwideLawyers() : [];
 
   const districtsByRegion = Object.fromEntries(
     regions.map((r) => [r.slug, r.districts.map((d) => ({ value: d.slug, label: lname(d, locale) }))]),
@@ -82,7 +84,22 @@ export async function CatalogView({
       <section aria-live="polite">
         <p className="mb-4 text-sm font-medium text-slate-600">{t("found", { count: result.total })}</p>
         {result.items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-navy-200 p-10 text-center text-slate-500">{tc("noResults")}</div>
+          fallback.length > 0 ? (
+            // Hech kim topilmasa — butun Oʻzbekiston boʻylab ishlaydigan advokatlar taklif qilinadi
+            <div data-testid="catalog-fallback">
+              <div className="mb-5 rounded-2xl border border-dashed border-brand-200 bg-brand-50/50 p-5">
+                <p className="font-bold text-navy-900">{t("fallbackTitle")}</p>
+                <p className="mt-1 text-sm text-slate-600">{t("fallbackText")}</p>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                {fallback.map((l) => (
+                  <LawyerCard key={l.id} lawyer={l} />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-navy-200 p-10 text-center text-slate-500">{tc("noResults")}</div>
+          )
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {result.items.map((l) => (

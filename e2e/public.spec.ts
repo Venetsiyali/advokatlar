@@ -79,15 +79,27 @@ test.describe("Ochiq sahifalar", () => {
     expect(xml).toContain("/advokatlar/toshkent-shahri");
     expect(xml).toContain('hreflang="ru"');
     expect(xml).not.toContain("/admin");
-    // Advokati yoʻq viloyat sitemap'da yoʻq (demo bazada Jizzaxda advokat yoʻq)
-    expect(xml).not.toContain("/advokatlar/jizzax");
+    // Butun Oʻzbekiston boʻylab ishlaydigan advokat bor — har bir viloyat sahifasi sitemap'da
+    expect(xml).toContain("/advokatlar/jizzax");
+    expect(xml).toContain("/advokat/nasrdinov-tolanboy");
   });
 
-  test("boʻsh viloyat sahifasi indekslanmaydi, toʻlasi indekslanadi", async ({ page }) => {
+  test("butun Oʻzbekiston advokati har qanday viloyatda va har qanday yozuvda topiladi", async ({ page }) => {
+    // Jizzaxda mahalliy advokat yoʻq, lekin Toʻlanboʻy butun respublika boʻylab ishlaydi — sahifa indekslanadi
     await page.goto("/advokatlar/jizzax");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await page.goto("/advokatlar/toshkent-shahri");
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Nasrdinov/ }).first()).toBeVisible();
+    for (const q of ["Туланбой", "tolanboy", "Тўланбўй Насрдинов"]) {
+      await page.goto(`/advokatlar?q=${encodeURIComponent(q)}`);
+      await expect(page.getByRole("link", { name: /Nasrdinov/ }).first()).toBeVisible();
+    }
+    // Hech narsa topilmasa ham — u taklif qilinadi
+    await page.goto("/advokatlar?q=xyzabc");
+    await expect(page.getByTestId("catalog-fallback")).toContainText("Nasrdinov");
+    // Profil: kontaktlar va JSON-LD
+    await page.goto("/advokat/nasrdinov-tolanboy");
+    await expect(page.getByTestId("lawyer-contacts")).toContainText("+998 77 018 14 02");
+    await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
   });
 
   test("himoyalangan sahifalar: kabinet va admin kirishni talab qiladi", async ({ page }) => {

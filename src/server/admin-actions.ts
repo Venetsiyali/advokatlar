@@ -75,6 +75,16 @@ export async function setLicenseVerifiedAction(lawyerId: string, verified: boole
   return { ok: true };
 }
 
+/** Butun Oʻzbekiston boʻylab xizmat: har qanday viloyat qidiruvi va murojaatlarida chiqadi */
+export async function setServesAllRegionsAction(lawyerId: string, value: boolean): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  await prisma.lawyerProfile.update({ where: { id: lawyerId }, data: { servesAllRegions: value } });
+  await audit(admin.id, value ? "lawyer.nationwide_on" : "lawyer.nationwide_off", "LawyerProfile", lawyerId);
+  revalidateAll();
+  pingLawyer(lawyerId);
+  return { ok: true };
+}
+
 /** Obunani qoʻlda uzaytirish (masalan, naqd/bank orqali toʻlov) */
 export async function extendSubscriptionAction(_prev: FormState, fd: FormData): Promise<FormState> {
   const admin = await requireAdmin();

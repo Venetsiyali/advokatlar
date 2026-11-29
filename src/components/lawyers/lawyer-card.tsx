@@ -1,12 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Award, BadgeCheck, Briefcase, ChevronRight, Languages, MapPin } from "lucide-react";
+import { Award, BadgeCheck, Briefcase, ChevronRight, Globe, Languages, MapPin } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { RatingStars } from "./rating-stars";
 import { Avatar } from "./avatar";
-import { lname } from "@/lib/localized";
+import { lawyerName, lname } from "@/lib/localized";
 import { cn } from "@/lib/utils";
 import type { LawyerCardData } from "@/server/lawyers";
 
@@ -35,6 +35,7 @@ export async function LawyerCard({
 }) {
   const [t, tl, locale] = await Promise.all([getTranslations("common"), getTranslations("lang"), getLocale()]);
   const specs = lawyer.specializations.map((s) => s.specialization);
+  const name = lawyerName(lawyer, locale);
   const placeName = [lname(lawyer.region, locale), lawyer.district && lname(lawyer.district, locale)].filter(Boolean).join(", ");
 
   return (
@@ -56,12 +57,12 @@ export async function LawyerCard({
         </span>
       )}
       <div className={cn("flex gap-3 sm:gap-4", stacked && "sm:mt-1 sm:flex-col sm:gap-3")}>
-        <Avatar name={lawyer.fullName} src={lawyer.avatarUrl} className="size-14 shrink-0 text-lg shadow-soft ring-2 ring-white sm:size-16 sm:text-xl" />
+        <Avatar name={name} src={lawyer.avatarUrl} className="size-14 shrink-0 text-lg shadow-soft ring-2 ring-white sm:size-16 sm:text-xl" />
         <div className="min-w-0 flex-1">
           <h3 className="font-bold leading-snug text-navy-900">
             {/* after:inset-0 — butun karta bosiladigan maydon (telefonda katta nishon) */}
             <Link href={`/advokat/${lawyer.slug}`} className="after:absolute after:inset-0 after:rounded-2xl sm:hover:text-brand-700">
-              {lawyer.fullName}
+              {name}
             </Link>
           </h3>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
@@ -78,6 +79,11 @@ export async function LawyerCard({
               </Badge>
             )}
             {lawyer.isOnDuty && <Badge variant="gold">{t("onDuty")}</Badge>}
+            {lawyer.servesAllRegions && (
+              <Badge variant="neutral">
+                <Globe className="size-3.5" /> {t("nationwide")}
+              </Badge>
+            )}
           </div>
         </div>
         <ChevronRight className="size-5 shrink-0 self-center text-slate-300 sm:hidden" aria-hidden />
