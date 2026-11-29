@@ -7,12 +7,11 @@ export function Avatar({ name, src, className }: { name: string; src?: string | 
   const parts = name.split(" ");
   const initials = ((parts[1]?.[0] ?? "") + (parts[0]?.[0] ?? "")).toUpperCase();
   const color = PALETTE[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTE.length];
-  if (src) {
-    return <img src={src} alt={name} className={cn("rounded-2xl object-cover", className)} loading="lazy" />;
-  }
+  // Rasm ustma-ust qoʻyiladi: yuklanmasa (alt boʻsh) — ostidagi bosh harflar koʻrinib qoladi, buzilgan rasm belgisi chiqmaydi
   return (
-    <div className={cn("flex items-center justify-center rounded-2xl font-bold text-white", color, className)} aria-hidden>
+    <div className={cn("relative flex items-center justify-center overflow-hidden rounded-2xl font-bold text-white", color, className)} aria-hidden>
       {initials}
+      {src && <img src={src} alt="" className="absolute inset-0 size-full object-cover" loading="lazy" />}
     </div>
   );
 }

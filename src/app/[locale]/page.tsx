@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { Accordion } from "@/components/ui/accordion";
 import { LawyerCard } from "@/components/lawyers/lawyer-card";
+import { LawyerSpotlight } from "@/components/lawyers/lawyer-spotlight";
 import { TopicIcon } from "@/components/icons";
 import { ArticleCover, CourtHeroArt, MotifArt } from "@/components/art/court-art";
 import { prisma } from "@/lib/db";
@@ -142,14 +143,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
           </div>
         ) : (
-          // Telefonda — yonga suriladigan karusel (snap), katta ekranda — panjara
-          <div className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 pt-4 [scrollbar-width:none] sm:mx-0 sm:mt-7 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-5 [&::-webkit-scrollbar]:hidden">
-            {lawyers.map((x) => (
-              <div key={x.lawyer.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
-                <LawyerCard lawyer={x.lawyer} place={x.place} stacked className="h-full" />
+          <>
+            {/* Birinchi oʻrindagi (yoki tavsiya etilgan) advokat — katta “Sizga tavsiya qilamiz” bloki */}
+            <LawyerSpotlight lawyer={lawyers[0].lawyer} rated={lawyers[0].place === 1} />
+            {lawyers.length > 1 && (
+              // Qolganlari: telefonda — yonga suriladigan karusel (snap), katta ekranda — panjara
+              <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 pt-4 [scrollbar-width:none] sm:mx-0 sm:mt-8 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+                {lawyers.slice(1).map((x) => (
+                  <div key={x.lawyer.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
+                    <LawyerCard lawyer={x.lawyer} place={x.place} stacked className="h-full" />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
         </div>
       </section>

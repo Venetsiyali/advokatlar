@@ -94,11 +94,16 @@
     "place": "{place}-oʻrin",
     "seeAll": "Toʻliq reyting",
     "empty": "Hozircha reyting shakllanmagan.",
-    "titleFeatured": "Tasdiqlangan advokatlar",
-    "subtitleFeatured": "Litsenziyasi va hujjatlari tekshirilgan mutaxassislar",
+    "titleFeatured": "Sizga tavsiya qilamiz",
+    "subtitleFeatured": "Litsenziyasi tekshirilgan, mijozlar ishonchini qozongan advokatlar",
     "emptyTitle": "Birinchi advokatlar tekshiruvdan oʻtmoqda",
     "emptyText": "Litsenziyasi tasdiqlangan advokatlar shu yerda reyting boʻyicha chiqadi. Advokat boʻlsangiz — birinchilardan boʻlib qoʻshiling.",
-    "medal": "{place}-oʻrin"
+    "medal": "{place}-oʻrin",
+    "recommended": "Tavsiya etilgan advokat",
+    "bestRated": "Reytingi eng yuqori advokat",
+    "badgeTop": "1-oʻrin",
+    "badgeRecommended": "Tavsiya",
+    "contact": "Murojaat qilish"
   },
   "services": {
     "title": "Qaysi masalada yordam kerak?",
