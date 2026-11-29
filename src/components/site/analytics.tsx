@@ -2,17 +2,36 @@
 
 import { useEffect, useRef } from "react";
 import Script from "next/script";
+import { Analytics as VercelAnalytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { usePathname, useSearchParams } from "next/navigation";
 import { GA_ID, YM_ID } from "@/lib/analytics";
 
+const PRIVATE_PATH = /\/(kabinet|admin|baho)(\/|$)/;
+
+/** Vercel Analytics: shaxsiy sahifalar yuborilmaydi, URL dan query olib tashlanadi (token, telefon va h.k. tushmasin) */
+function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
+  const url = new URL(event.url);
+  if (PRIVATE_PATH.test(url.pathname)) return null;
+  return { ...event, url: url.origin + url.pathname };
+}
+
 /**
- * GA4 va Yandex Metrica. NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_YM_ID berilmasa hech narsa yuklanmaydi.
+ * Vercel Analytics (cookiesiz, Vercel'da doim), GA4 va Yandex Metrica (NEXT_PUBLIC_GA_ID / NEXT_PUBLIC_YM_ID berilganda).
  * Kabinet va admin sahifalarida kuzatuv oʻchirilgan (shaxsiy maʼlumotlar URL da boʻlishi mumkin).
  */
 export function Analytics() {
   const pathname = usePathname();
-  const private_ = /\/(kabinet|admin|baho)(\/|$)/.test(pathname);
-  if ((!GA_ID && !YM_ID) || private_) return null;
+  const private_ = PRIVATE_PATH.test(pathname);
+  return (
+    <>
+      <VercelAnalytics beforeSend={beforeSend} />
+      {!private_ && <ThirdParty />}
+    </>
+  );
+}
+
+function ThirdParty() {
+  if (!GA_ID && !YM_ID) return null;
   return (
     <>
       {GA_ID && (
