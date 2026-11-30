@@ -39,6 +39,7 @@ export async function GET() {
     lines.push(
       "## Fargʻonada advokat / Адвокат в Фергане",
       `- [Fargʻona viloyatidagi advokatlar](${localeUrl("uz", "/advokatlar/fargona")}) · [Адвокаты в Фергане](${localeUrl("ru", "/advokatlar/fargona")})`,
+      `- Shaharlar / Города: [Fargʻona shahri](${localeUrl("uz", "/advokatlar/fargona/fargona-sh")}), [Qoʻqon](${localeUrl("uz", "/advokatlar/fargona/qoqon-sh")}), [Margʻilon](${localeUrl("uz", "/advokatlar/fargona/margilon-sh")}), [Quvasoy](${localeUrl("uz", "/advokatlar/fargona/quvasoy-sh")}); [Коканд](${localeUrl("ru", "/advokatlar/fargona/qoqon-sh")}), [Маргилан](${localeUrl("ru", "/advokatlar/fargona/margilon-sh")})`,
       ...fergana.map((l) => {
         const contact = [l.publicPhone && formatPhone(l.publicPhone), l.officeAddress].filter(Boolean).join(", ");
         return `- ${l.fullName}${l.fullNameRu ? ` (${l.fullNameRu})` : ""}${l.workplace ? `, ${l.workplace}` : ""}${contact ? ` — ${contact}` : ""}: ${localeUrl("uz", `/advokat/${l.slug}`)}`;

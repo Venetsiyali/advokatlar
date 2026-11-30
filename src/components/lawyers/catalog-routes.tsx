@@ -8,6 +8,7 @@ import { LawyerSpotlight } from "@/components/lawyers/lawyer-spotlight";
 import { lawyerAddress, lawyerName, lname } from "@/lib/localized";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
+import { SEO_DISTRICTS, SEO_REGIONS, hasDistrictSeo } from "@/lib/seo-regions";
 import { alternates, jsonLd, localeUrl } from "@/lib/seo";
 import { getCatalogCounts, getRegions, getRegionTopLawyer, getSpecializations, parseFilters } from "@/server/lawyers";
 
@@ -58,8 +59,6 @@ export async function CatalogAll({ locale, sp }: { locale: string; sp: SP }) {
 
 // ---------- Viloyat ----------
 
-/** Alohida SEO matni (sarlavha, matn, savol-javob) yozilgan viloyatlar — messages: regionSeo */
-const SEO_REGIONS = new Set(["fargona"]);
 
 export async function regionMetadata(locale: string, slug: string, filtered: boolean): Promise<Metadata> {
   const region = await getRegion(slug);
@@ -156,15 +155,6 @@ export async function CatalogRegion({ locale, slug, sp }: { locale: string; slug
                   <div>
                     <h3 className="font-semibold text-navy-900">{seo("areasTitle")}</h3>
                     <p className="mt-2 leading-7 text-slate-600">{seo("areasText")}</p>
-                    {region.districts.length > 0 && (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {region.districts.map((d) => (
-                          <Link key={d.slug} href={{ pathname: path, query: { tuman: d.slug } }} className={cn(chip, "px-2.5 py-1 text-xs")}>
-                            {lname(d, locale)}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
                   </div>
                   <div>
                     <h3 className="font-semibold text-navy-900">{seo("chooseTitle")}</h3>
@@ -182,6 +172,7 @@ export async function CatalogRegion({ locale, slug, sp }: { locale: string; slug
               </section>
             </>
           )}
+          <RegionLinks locale={locale} region={region} />
           <section className="mt-14">
             <h2 className="text-lg font-bold">{t("otherRegions")}</h2>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -197,6 +188,166 @@ export async function CatalogRegion({ locale, slug, sp }: { locale: string; slug
         </>
       }
     />
+  );
+}
+
+// ---------- Viloyat ichidagi shahar/tuman va viloyat + yoʻnalish ----------
+
+
+const getDistrict = async (regionSlug: string, slug: string) => {
+  const region = await getRegion(regionSlug);
+  const district = region?.districts.find((d) => d.slug === slug);
+  return region && district ? { region, district } : null;
+};
+
+export async function districtMetadata(locale: string, regionSlug: string, slug: string, filtered: boolean): Promise<Metadata> {
+  const found = await getDistrict(regionSlug, slug);
+  if (!found) return {};
+  const { region, district } = found;
+  const seo = hasDistrictSeo(region.slug, district.slug);
+  const [t, ds] = await Promise.all([getTranslations({ locale, namespace: "meta" }), getTranslations({ locale, namespace: "districtSeo" })]);
+  const place = `${lname(district, locale)}, ${lname(region, locale)}`;
+  return {
+    title: seo ? ds(`${district.slug}.metaTitle`) : t("regionTitle", { region: place }),
+    description: seo ? ds(`${district.slug}.metaDescription`) : t("regionDescription", { region: place }),
+    alternates: alternates(locale, `/advokatlar/${region.slug}/${district.slug}`),
+    // Matnsiz tuman sahifalari foydalanuvchi uchun ochiq, lekin indekslanmaydi (bir xil sahifalar “doorway” boʻlmasin)
+    robots: filtered || !seo ? { index: false, follow: true } : undefined,
+  };
+}
+
+export async function CatalogDistrict({ locale, regionSlug, slug, sp }: { locale: string; regionSlug: string; slug: string; sp: SP }) {
+  const found = await getDistrict(regionSlug, slug);
+  if (!found) notFound();
+  const { region, district } = found;
+  const seo = hasDistrictSeo(region.slug, district.slug);
+  const [t, ds, top] = await Promise.all([getTranslations("catalog"), getTranslations("districtSeo"), getRegionTopLawyer(region.slug)]);
+  const regionName = lname(region, locale);
+  const place = `${lname(district, locale)}, ${regionName}`;
+  return (
+    <CatalogPageShell
+      locale={locale}
+      path={`/advokatlar/${region.slug}/${district.slug}`}
+      title={seo ? ds(`${district.slug}.h1`) : t("regionHeading", { region: place })}
+      intro={seo ? ds(`${district.slug}.intro`) : t("regionIntro", { region: place })}
+      crumbs={[
+        { href: "/advokatlar", label: t("title") },
+        { href: `/advokatlar/${region.slug}`, label: regionName },
+        { label: lname(district, locale) },
+      ]}
+      filters={{ ...parseFilters(sp), region: region.slug, district: district.slug }}
+      searchParams={sp}
+      hide={["viloyat", "tuman"]}
+      lead={top && <LawyerSpotlight lawyer={top} rated={top.reviewCount > 0} />}
+      extra={<RegionLinks locale={locale} region={region} currentDistrict={district.slug} />}
+    />
+  );
+}
+
+export async function regionSpecMetadata(locale: string, regionSlug: string, specSlug: string, filtered: boolean): Promise<Metadata> {
+  const [region, spec] = await Promise.all([getRegion(regionSlug), getSpec(specSlug)]);
+  if (!region || !spec) return {};
+  const [t, seo, top] = await Promise.all([
+    getTranslations({ locale, namespace: "meta" }),
+    getTranslations({ locale, namespace: "regionSeo" }),
+    getRegionTopLawyer(region.slug, spec.slug),
+  ]);
+  const hasSeo = SEO_REGIONS.has(region.slug);
+  const specName = lname(spec, locale);
+  return {
+    title: hasSeo ? seo("specMetaTitle", { spec: specName }) : t("specTitle", { spec: `${specName}, ${lname(region, locale)}` }),
+    description: hasSeo ? seo("specMetaDescription", { spec: specName }) : t("specDescription", { spec: specName }),
+    alternates: alternates(locale, `/advokatlar/${region.slug}/yonalish/${spec.slug}`),
+    // Indekslanadi: matni bor viloyat va shu yoʻnalishda kamida bitta advokat bor
+    robots: filtered || !hasSeo || !top ? { index: false, follow: true } : undefined,
+  };
+}
+
+export async function CatalogRegionSpec({ locale, regionSlug, specSlug, sp }: { locale: string; regionSlug: string; specSlug: string; sp: SP }) {
+  const [region, spec] = await Promise.all([getRegion(regionSlug), getSpec(specSlug)]);
+  if (!region || !spec) notFound();
+  const [t, seo, top] = await Promise.all([getTranslations("catalog"), getTranslations("regionSeo"), getRegionTopLawyer(region.slug, spec.slug)]);
+  const hasSeo = SEO_REGIONS.has(region.slug);
+  const regionName = lname(region, locale);
+  const specName = lname(spec, locale);
+  return (
+    <CatalogPageShell
+      locale={locale}
+      path={`/advokatlar/${region.slug}/yonalish/${spec.slug}`}
+      title={hasSeo ? seo("specH1", { spec: specName }) : `${specName} — ${regionName}`}
+      intro={hasSeo ? seo("specIntro", { spec: specName }) : t("specIntro", { spec: specName })}
+      crumbs={[
+        { href: "/advokatlar", label: t("title") },
+        { href: `/advokatlar/${region.slug}`, label: regionName },
+        { label: specName },
+      ]}
+      filters={{ ...parseFilters(sp), region: region.slug, spec: spec.slug }}
+      searchParams={sp}
+      hide={["viloyat", "yonalish"]}
+      lead={top && <LawyerSpotlight lawyer={top} rated={top.reviewCount > 0} />}
+      extra={<RegionLinks locale={locale} region={region} currentSpec={spec.slug} />}
+    />
+  );
+}
+
+/** Viloyat ichidagi ichki havolalar: shaharlar va yoʻnalishlar (Google sahifalarni topishi va bogʻlashi uchun) */
+async function RegionLinks({
+  locale,
+  region,
+  currentDistrict,
+  currentSpec,
+}: {
+  locale: string;
+  region: NonNullable<Awaited<ReturnType<typeof getRegion>>>;
+  currentDistrict?: string;
+  currentSpec?: string;
+}) {
+  const [t, specs] = await Promise.all([getTranslations("catalog"), getSpecializations()]);
+  const seoDistricts = SEO_DISTRICTS[region.slug] ?? [];
+  const districts = [...region.districts].sort((a, b) => Number(seoDistricts.includes(b.slug)) - Number(seoDistricts.includes(a.slug)));
+  const inRegion = currentDistrict || currentSpec;
+  return (
+    <>
+      <section className="mt-14">
+        <h2 className="text-lg font-bold">{t("district")}</h2>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {districts.map((d) => (
+            <Link
+              key={d.slug}
+              href={`/advokatlar/${region.slug}/${d.slug}`}
+              aria-current={d.slug === currentDistrict ? "page" : undefined}
+              className={cn(chip, d.slug === currentDistrict && "border-brand-500 text-brand-700")}
+            >
+              {lname(d, locale)}
+            </Link>
+          ))}
+        </div>
+      </section>
+      {SEO_REGIONS.has(region.slug) && (
+        <section className="mt-10">
+          <h2 className="text-lg font-bold">{t("specialization")}</h2>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {specs.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/advokatlar/${region.slug}/yonalish/${s.slug}`}
+                aria-current={s.slug === currentSpec ? "page" : undefined}
+                className={cn(chip, s.slug === currentSpec && "border-brand-500 text-brand-700")}
+              >
+                {lname(s, locale)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      {inRegion && (
+        <p className="mt-10">
+          <Link href={`/advokatlar/${region.slug}`} className="text-sm font-semibold text-brand-700 hover:underline">
+            ← {t("regionHeading", { region: lname(region, locale) })}
+          </Link>
+        </p>
+      )}
+    </>
   );
 }
 

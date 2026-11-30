@@ -957,6 +957,36 @@
     "faq4q": "Advokatning litsenziyasi haqiqiyligini qanday bilaman?",
     "faq4a": "Profildagi «Tasdiqlangan» belgisi advokatlik litsenziyasi raqami platforma tomonidan tekshirilganini bildiradi. Litsenziya raqami profilning «Litsenziya» qatorida koʻrsatiladi.",
     "faq5q": "Ushlab qolinsam yoki soʻroqqa chaqirilsam, nima qilishim kerak?",
-    "faq5a": "Siz darhol advokat talab qilishga haqlisiz va advokatsiz koʻrsatma bermasligingiz mumkin. Profildagi telefon orqali advokatga bevosita qoʻngʻiroq qiling yoki «Navbatchi advokat» sahifasidan foydalaning."
+    "faq5a": "Siz darhol advokat talab qilishga haqlisiz va advokatsiz koʻrsatma bermasligingiz mumkin. Profildagi telefon orqali advokatga bevosita qoʻngʻiroq qiling yoki «Navbatchi advokat» sahifasidan foydalaning.",
+    "specH1": "Fargʻonada advokat: {spec}",
+    "specMetaTitle": "{spec} boʻyicha advokat Fargʻona — tasdiqlangan advokatlar",
+    "specMetaDescription": "Fargʻona viloyatida «{spec}» yoʻnalishida litsenziyasi tekshirilgan advokatlar: telefon, manzil, tajriba. Bevosita qoʻngʻiroq qiling yoki bepul murojaat qoldiring.",
+    "specIntro": "«{spec}» yoʻnalishida Fargʻona shahri, Qoʻqon, Margʻilon va viloyat tumanlarida yordam beradigan, litsenziyasi tekshirilgan advokatlar."
+  },
+  "districtSeo": {
+    "fargona-sh": {
+      "h1": "Fargʻona shahrida advokat",
+      "metaTitle": "Advokat Fargʻona shahri — tasdiqlangan advokatlar va telefonlar",
+      "metaDescription": "Fargʻona shahrida litsenziyasi tekshirilgan advokatlar: telefon, ofis manzili, yoʻnalishlar. Jinoiy, fuqarolik, oilaviy va iqtisodiy ishlar. Bepul murojaat.",
+      "intro": "Viloyat markazi: viloyat sudlari va idoralari shu yerda. Fargʻona shahridagi advokatlarning ofis manzili, telefoni va yoʻnalishlarini solishtiring yoki bepul murojaat qoldiring."
+    },
+    "qoqon-sh": {
+      "h1": "Qoʻqonda advokat",
+      "metaTitle": "Advokat Qoʻqon — tasdiqlangan advokatlar va telefonlar",
+      "metaDescription": "Qoʻqon shahrida huquqiy yordam: litsenziyasi tekshirilgan advokatlar, telefon va manzillar. Jinoiy, fuqarolik, oilaviy va iqtisodiy ishlar. Bepul murojaat.",
+      "intro": "Qoʻqon — viloyat gʻarbidagi yirik shahar. Bu yerdagi ishlar boʻyicha butun viloyat va butun Oʻzbekiston boʻylab ishlaydigan advokatlar ham yordam beradi: kontaktlarni solishtiring yoki bepul murojaat qoldiring."
+    },
+    "margilon-sh": {
+      "h1": "Margʻilonda advokat",
+      "metaTitle": "Advokat Margʻilon — tasdiqlangan advokatlar va telefonlar",
+      "metaDescription": "Margʻilon shahrida litsenziyasi tekshirilgan advokatlar: telefon, manzil, yoʻnalishlar. Jinoiy, fuqarolik, oilaviy va iqtisodiy ishlar. Bepul murojaat.",
+      "intro": "Margʻilon Fargʻona shahri bilan yonma-yon, shuning uchun Fargʻonadagi advokat ofisiga borish ham qulay. Tasdiqlangan advokatlarning telefoni va yoʻnalishlarini solishtiring yoki bepul murojaat qoldiring."
+    },
+    "quvasoy-sh": {
+      "h1": "Quvasoyda advokat",
+      "metaTitle": "Advokat Quvasoy — tasdiqlangan advokatlar va telefonlar",
+      "metaDescription": "Quvasoy shahrida huquqiy yordam: litsenziyasi tekshirilgan advokatlar, telefon va yoʻnalishlar. Onlayn maslahat ham mavjud. Bepul murojaat.",
+      "intro": "Quvasoy — viloyat janubidagi shahar. Mehnat, oilaviy, fuqarolik va jinoiy ishlar boʻyicha tasdiqlangan advokatlarning kontaktlarini toping yoki bepul murojaat qoldiring; onlayn maslahat ham mavjud."
+    }
   }
 }

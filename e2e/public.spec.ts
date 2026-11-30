@@ -102,6 +102,24 @@ test.describe("Ochiq sahifalar", () => {
     await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
   });
 
+  test("Fargʻona: shahar va yoʻnalish sahifalari, savol-javob", async ({ page, request }) => {
+    await page.goto("/advokatlar/fargona");
+    await expect(page.getByTestId("lawyer-spotlight")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fargʻonada advokat haqida savollar" })).toBeVisible();
+    // Matnli shahar sahifasi indekslanadi, matnsiz tuman — yoʻq
+    await page.goto("/ru/advokatlar/fargona/qoqon-sh");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Адвокат в Коканде");
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await page.goto("/advokatlar/fargona/rishton");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.goto("/advokatlar/fargona/yonalish/jinoiy");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Fargʻonada advokat: Jinoiy ishlar");
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("/advokatlar/fargona/qoqon-sh");
+    expect(xml).toContain("/advokatlar/fargona/yonalish/jinoiy");
+    expect(xml).not.toContain("/advokatlar/fargona/rishton");
+  });
+
   test("himoyalangan sahifalar: kabinet va admin kirishni talab qiladi", async ({ page }) => {
     await page.goto("/kabinet");
     await expect(page).toHaveURL(/\/kirish\?callbackUrl=/);

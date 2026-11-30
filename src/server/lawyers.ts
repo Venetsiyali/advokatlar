@@ -74,13 +74,14 @@ export const getNationwideLawyers = cached(
  */
 export const getRegionTopLawyer = cached(
   "getRegionTopLawyer",
-  async (regionSlug: string) =>
+  async (regionSlug: string, specSlug?: string) =>
     (
       await prisma.lawyerProfile.findMany({
         where: {
           status: "TASDIQLANGAN",
           user: { isBlocked: false },
           OR: [{ region: { slug: regionSlug } }, { servesAllRegions: true }],
+          ...(specSlug && { specializations: { some: { specialization: { slug: specSlug } } } }),
         },
         include: lawyerCardInclude,
         orderBy: [{ rating: "desc" }, { reviewCount: "desc" }, { licenseVerified: "desc" }, { createdAt: "asc" }],

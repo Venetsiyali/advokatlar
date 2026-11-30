@@ -17,7 +17,7 @@ export async function CatalogView({
   basePath: string;
   filters: F;
   searchParams: Record<string, string | string[] | undefined>;
-  hide?: ("viloyat" | "yonalish")[];
+  hide?: ("viloyat" | "tuman" | "yonalish")[];
 }) {
   const [t, tc, tl, locale, regions, specs, result] = await Promise.all([
     getTranslations("catalog"),

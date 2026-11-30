@@ -38,7 +38,7 @@ export function CatalogFilters({
   current,
 }: {
   basePath: string;
-  hide?: ("viloyat" | "yonalish")[];
+  hide?: ("viloyat" | "tuman" | "yonalish")[];
   regions: Opt[];
   districtsByRegion: Record<string, Opt[]>;
   specs: Opt[];
@@ -126,7 +126,7 @@ export function CatalogFilters({
 
       <div className={cn("mt-4 grid gap-3 sm:grid-cols-2 lg:grid lg:grid-cols-1", !open && "hidden")}>
         {!hide.includes("viloyat") && select("viloyat", labels.region, regions)}
-        {districts.length > 0 && select("tuman", labels.district, districts)}
+        {!hide.includes("tuman") && districts.length > 0 && select("tuman", labels.district, districts)}
         {!hide.includes("yonalish") && select("yonalish", labels.specialization, specs)}
         {select("tajriba", labels.experience, expOptions)}
         {select("reyting", labels.rating, ratingOptions)}

@@ -25,7 +25,7 @@ export async function CatalogPageShell({
   crumbs: { href?: string; label: string }[];
   filters: CatalogFilters;
   searchParams: Record<string, string | string[] | undefined>;
-  hide?: ("viloyat" | "yonalish")[];
+  hide?: ("viloyat" | "tuman" | "yonalish")[];
   /** Sarlavha va katalog orasidagi blok (masalan, tavsiya etilgan advokat) */
   lead?: React.ReactNode;
   extra?: React.ReactNode;
