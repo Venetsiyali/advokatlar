@@ -57,3 +57,11 @@ export function lawyerBio(l: { bio?: string | null; bioRu?: string | null }, loc
   if (locale === "uz-Cyrl") return latinToCyrillicKeep(l.bio, l.bio.match(/“[^”]+”/g) ?? []);
   return l.bio;
 }
+
+/** Ofis manzili joriy tilda: rus — officeAddressRu (boʻlmasa lotincha), kirill — transliteratsiya */
+export function lawyerAddress(l: { officeAddress?: string | null; officeAddressRu?: string | null }, locale: string) {
+  if (!l.officeAddress) return null;
+  if (locale === "ru") return l.officeAddressRu || l.officeAddress;
+  if (locale === "uz-Cyrl") return latinToCyrillic(l.officeAddress);
+  return l.officeAddress;
+}

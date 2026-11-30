@@ -15,6 +15,7 @@ export async function CatalogPageShell({
   filters,
   searchParams,
   hide,
+  lead,
   extra,
 }: {
   locale: string;
@@ -25,6 +26,8 @@ export async function CatalogPageShell({
   filters: CatalogFilters;
   searchParams: Record<string, string | string[] | undefined>;
   hide?: ("viloyat" | "yonalish")[];
+  /** Sarlavha va katalog orasidagi blok (masalan, tavsiya etilgan advokat) */
+  lead?: React.ReactNode;
   extra?: React.ReactNode;
 }) {
   const tc = await getTranslations("common");
@@ -56,6 +59,7 @@ export async function CatalogPageShell({
         <h1 className="animate-fade-up mt-3 max-w-3xl text-3xl font-extrabold text-white md:text-[2.6rem] md:leading-tight">{title}</h1>
         <p className="mt-2 max-w-2xl text-navy-100 sm:text-lg">{intro}</p>
       </header>
+      {lead}
       <div className="mt-8">
         <Suspense>
           <CatalogView basePath={path} filters={filters} searchParams={searchParams} hide={hide} />

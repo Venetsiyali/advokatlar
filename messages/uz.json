@@ -932,5 +932,31 @@
     "title": "Foydali huquqiy maqolalar",
     "subtitle": "Oddiy tilda: ajrashish, qarz, mehnat, meros va boshqa mavzular",
     "all": "Barcha maqolalar"
+  },
+  "regionSeo": {
+    "areasTitle": "Qaysi hududlar boʻyicha izlash mumkin?",
+    "processText": "Muammo turini va hududni tanlab, qisqa murojaat qoldiring. Platforma murojaatni mos advokatlarga yuboradi. Mijoz telefon raqami faqat murojaatni qabul qilgan advokatga ochiladi.",
+    "processTitle": "Platforma orqali murojaat qilish",
+    "chooseTitle": "Advokatni qanday tanlash kerak?",
+    "chooseText": "Ishingiz yoʻnalishiga mos ixtisoslik, tasdiqlangan litsenziya, ish tajribasi, til va mijozlar izohlarini taqqoslang. Profil maʼlumotlari maslahat natijasini kafolatlamaydi.",
+    "title": "Fargʻona viloyatida advokat topish",
+    "areasText": "Fargʻona shahri, Qoʻqon, Margʻilon, Quvasoy va viloyatning barcha tumanlaridan murojaat qabul qilinadi. Ayrim advokatlar butun Oʻzbekiston boʻylab, onlayn ham maslahat beradi — bu profilda «Butun Oʻzbekiston» belgisi bilan koʻrsatiladi.",
+    "intro": "Fargʻona viloyatida huquqiy yordam kerak boʻlsa — jinoiy, fuqarolik, oilaviy, iqtisodiy yoki mehnat ishi boʻyicha — shu sahifada litsenziyasi platforma tomonidan tekshirilgan advokatlarning telefoni, manzili va yoʻnalishlari jamlangan. Bevosita qoʻngʻiroq qilishingiz yoki bepul murojaat qoldirishingiz mumkin.",
+    "metaTitle": "Advokat Fargʻona — tasdiqlangan advokatlar, telefon va bepul murojaat",
+    "metaDescription": "Fargʻona shahri, Qoʻqon, Margʻilon va viloyat tumanlarida litsenziyasi tekshirilgan advokatlar: telefon, manzil, yoʻnalishlar. Bepul murojaat qoldiring.",
+    "h1": "Fargʻonada advokat: tasdiqlangan advokatlar va kontaktlar",
+    "phone": "tel.",
+    "faqTitle": "Fargʻonada advokat haqida savollar",
+    "faq1q": "Fargʻonada qaysi advokatga murojaat qilsam boʻladi?",
+    "faq1a": "AdvokatBor platformasida Fargʻona viloyati boʻyicha litsenziyasi tekshirilgan advokat — {name} ({details}). Profilda yoʻnalishlari va boshqa kontaktlari bor. Shuningdek, bepul murojaat qoldirsangiz, platforma uni mos advokatga yuboradi.",
+    "faq1aEmpty": "Katalogdagi tasdiqlangan advokatlarni yoʻnalish va tajriba boʻyicha solishtiring yoki bepul murojaat qoldiring — platforma uni mos advokatga yuboradi.",
+    "faq2q": "Fargʻonada advokat xizmati qancha turadi?",
+    "faq2a": "Narx ish turi, murakkabligi va hajmiga qarab advokat bilan kelishiladi; advokat ish bilan tanishgach aniq summani aytadi. AdvokatBor orqali murojaat qoldirish mijoz uchun bepul.",
+    "faq3q": "Qoʻqon, Margʻilon yoki tumanlardan murojaat qilsa boʻladimi?",
+    "faq3a": "Ha. Viloyatning barcha shahar va tumanlaridan murojaat qabul qilinadi. Butun Oʻzbekiston boʻylab ishlaydigan advokatlar onlayn maslahat ham beradi, sud majlislariga esa kelishuv asosida boradi.",
+    "faq4q": "Advokatning litsenziyasi haqiqiyligini qanday bilaman?",
+    "faq4a": "Profildagi «Tasdiqlangan» belgisi advokatlik litsenziyasi raqami platforma tomonidan tekshirilganini bildiradi. Litsenziya raqami profilning «Litsenziya» qatorida koʻrsatiladi.",
+    "faq5q": "Ushlab qolinsam yoki soʻroqqa chaqirilsam, nima qilishim kerak?",
+    "faq5a": "Siz darhol advokat talab qilishga haqlisiz va advokatsiz koʻrsatma bermasligingiz mumkin. Profildagi telefon orqali advokatga bevosita qoʻngʻiroq qiling yoki «Navbatchi advokat» sahifasidan foydalaning."
   }
 }

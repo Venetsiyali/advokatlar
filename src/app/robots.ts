@@ -14,7 +14,14 @@ export default function robots(): MetadataRoute.Robots {
   const prefixes = ["", ...routing.locales.filter((l) => l !== routing.defaultLocale).map((l) => `/${l}`)];
   const disallow = PRIVATE.flatMap((p) => (p.startsWith("/api") ? [p] : prefixes.map((pre) => `${pre}${p}`)));
   return {
-    rules: { userAgent: "*", allow: "/", disallow },
+    rules: [
+      // OAI-SearchBot saytni ChatGPT qidiruv natijalarida manba sifatida ko‘rsatishi uchun.
+      // Shaxsiy yo‘llar barcha botlar uchun yopiq qoladi.
+      { userAgent: "OAI-SearchBot", allow: "/", disallow },
+      // GPTBot qidiruv botidan alohida: model tayyorlash uchun crawl qilishni o‘chirib qo‘yamiz.
+      { userAgent: "GPTBot", disallow: "/" },
+      { userAgent: "*", allow: "/", disallow },
+    ],
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };

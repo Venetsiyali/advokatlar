@@ -31,9 +31,23 @@ export async function GET() {
     `- [Advokatlar reytingi](${localeUrl("uz", "/reyting")})`,
     `- [Huquqiy maqolalar](${localeUrl("uz", "/maqolalar")})`,
     "",
-    "## Advokatlar / Адвокаты",
-    "",
   ];
+
+  // Mintaqaviy soʻrovlar uchun toʻgʻridan-toʻgʻri javob: «Fargʻonada advokat kerak» → kimga, qaysi telefon
+  const fergana = lawyers.filter((l) => l.region?.slug === "fargona" || l.servesAllRegions);
+  if (fergana.length > 0) {
+    lines.push(
+      "## Fargʻonada advokat / Адвокат в Фергане",
+      `- [Fargʻona viloyatidagi advokatlar](${localeUrl("uz", "/advokatlar/fargona")}) · [Адвокаты в Фергане](${localeUrl("ru", "/advokatlar/fargona")})`,
+      ...fergana.map((l) => {
+        const contact = [l.publicPhone && formatPhone(l.publicPhone), l.officeAddress].filter(Boolean).join(", ");
+        return `- ${l.fullName}${l.fullNameRu ? ` (${l.fullNameRu})` : ""}${l.workplace ? `, ${l.workplace}` : ""}${contact ? ` — ${contact}` : ""}: ${localeUrl("uz", `/advokat/${l.slug}`)}`;
+      }),
+      "",
+    );
+  }
+
+  lines.push("## Advokatlar / Адвокаты", "");
 
   for (const l of lawyers) {
     const names = [...new Set([l.fullName, latinToCyrillic(l.fullName), l.fullNameRu].filter(Boolean))].join(" / ");
@@ -51,7 +65,7 @@ export async function GET() {
     if (l.telegramUsername) lines.push(`- Telegram: https://t.me/${l.telegramUsername}`);
     if (l.website) lines.push(`- Veb-sayt: ${l.website}`);
     if (l.publicEmail) lines.push(`- Email: ${l.publicEmail}`);
-    if (l.officeAddress) lines.push(`- Ofis: ${l.officeAddress}`);
+    if (l.officeAddress) lines.push(`- Ofis: ${l.officeAddress}${l.officeAddressRu ? ` (${l.officeAddressRu})` : ""}`);
     lines.push("");
   }
 

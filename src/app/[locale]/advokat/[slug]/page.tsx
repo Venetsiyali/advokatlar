@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { getLawyerBySlug } from "@/server/lawyers";
-import { lawyerBio, lawyerName, lname } from "@/lib/localized";
+import { lawyerBio, lawyerName, lname, lawyerAddress } from "@/lib/localized";
 import { latinToCyrillic } from "@/lib/translit";
 import { formatPhone } from "@/lib/phone";
 import { site } from "@/lib/site";
@@ -79,7 +79,7 @@ export default async function LawyerPage({ params }: Props) {
     telegram: l.telegramUsername,
     website: l.website,
     email: l.publicEmail,
-    address: l.officeAddress,
+    address: lawyerAddress(l, locale),
   };
   const hasContacts = Object.values(contacts).some(Boolean);
 
@@ -113,7 +113,7 @@ export default async function LawyerPage({ params }: Props) {
             knowsAbout: specs.map((s) => lname(s, locale)),
             address: {
               "@type": "PostalAddress",
-              ...(l.officeAddress && { streetAddress: l.officeAddress }),
+              ...(contacts.address && { streetAddress: contacts.address }),
               ...(l.district && { addressLocality: lname(l.district, locale) }),
               addressRegion: lname(l.region, locale),
               addressCountry: "UZ",
@@ -280,7 +280,7 @@ export default async function LawyerPage({ params }: Props) {
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contacts.address)}`}
                     external
                   >
-                    {locale === "uz-Cyrl" ? latinToCyrillic(contacts.address) : contacts.address}
+                    {contacts.address}
                   </ContactRow>
                 )}
               </ul>

@@ -68,6 +68,28 @@ export const getNationwideLawyers = cached(
   60,
 );
 
+/**
+ * Viloyat sahifasining “Tavsiya etilgan advokat” bloki: shu viloyatdagi yoki butun respublika boʻylab
+ * ishlaydigan, reytingi eng yuqori tasdiqlangan advokat.
+ */
+export const getRegionTopLawyer = cached(
+  "getRegionTopLawyer",
+  async (regionSlug: string) =>
+    (
+      await prisma.lawyerProfile.findMany({
+        where: {
+          status: "TASDIQLANGAN",
+          user: { isBlocked: false },
+          OR: [{ region: { slug: regionSlug } }, { servesAllRegions: true }],
+        },
+        include: lawyerCardInclude,
+        orderBy: [{ rating: "desc" }, { reviewCount: "desc" }, { licenseVerified: "desc" }, { createdAt: "asc" }],
+        take: 1,
+      })
+    )[0] ?? null,
+  60,
+);
+
 /** Katalog qidiruvi — 60 soniya keshlanadi (filtrlar kalitning bir qismi) */
 export const searchLawyers = cached("searchLawyers", searchLawyersUncached, 60);
 
